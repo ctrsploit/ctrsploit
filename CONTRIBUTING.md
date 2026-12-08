@@ -38,7 +38,7 @@ make build-ctrsploit
 ### 2.3 Mirror
 
 ```bash
-export APT_MIRROR=repo.huaweicloud.com
+export APT_MIRROR=<your apt mirror>
 export GOPROXY=https://goproxy.io,https://goproxy.cn,direct
 make binary
 ```

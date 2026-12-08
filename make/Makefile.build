@@ -1,7 +1,7 @@
 # Makefile.build - Build related tasks
 # Contains all build, compile and install related tasks
 
-.PHONY: build binary image install
+.PHONY: build binary image release-image release-image-multi install
 
 build:
 	LDFLAGS=$(LDFLAGS) ./script/release.sh
@@ -15,3 +15,11 @@ binary:
 image:
 	docker buildx build $(BUILD_OPTS) --load -t "$(DEV_IMAGE)" ${DEBUG_FLAGS} .
 	docker tag $(DEV_IMAGE) $(IMAGE_NAME):latest
+
+release-image:
+	APT_MIRROR="$(APT_MIRROR)" GOPROXY="$(GOPROXY)" SLIM_LDFLAGS="$(SLIM_LDFLAGS)" docker buildx bake release-image ${DEBUG_FLAGS}
+
+# multi-arch (linux/amd64 + linux/arm64); requires a docker-container builder
+# with qemu binfmt, e.g. docker buildx create --use --bootstrap
+release-image-multi:
+	APT_MIRROR="$(APT_MIRROR)" GOPROXY="$(GOPROXY)" SLIM_LDFLAGS="$(SLIM_LDFLAGS)" docker buildx bake release-image-multi ${DEBUG_FLAGS}

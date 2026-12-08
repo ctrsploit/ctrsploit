@@ -32,6 +32,8 @@ help:
 	@echo "  make build          - Build binary files"
 	@echo "  make binary         - Build binary using docker buildx"
 	@echo "  make image          - Build development Docker image"
+	@echo "  make release-image  - Build runtime Docker image with ctrsploit built in"
+	@echo "  make release-image-multi - Build multi-arch (amd64+arm64) runtime image"
 	@echo "  make install        - Install binary to /usr/local/bin"
 	@echo ""
 	@echo "Development targets:"
