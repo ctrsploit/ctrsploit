@@ -40,11 +40,11 @@ func Test_parseVersion(t *testing.T) {
 		wantErr assert.ErrorAssertionFunc
 	}{
 		{
-			name: "euler os release",
+			name: "vendor packaging release, as 4.18.0-147.5.1.6.h841.vendorv2r9.x86_64",
 			args: args{
-				s: "4.18.0-147.5.1.6.h841.eulerosv2r9.x86_64",
+				s: "4.18.0-147.5.1.6.h841.vendorv2r9.x86_64",
 			},
-			want:    semver.New(4, 18, 0, "147.5.1.6.h841.eulerosv2r9.x86-64", ""),
+			want:    semver.New(4, 18, 0, "147.5.1.6.h841.vendorv2r9.x86-64", ""),
 			wantErr: assert.NoError,
 		},
 	}
