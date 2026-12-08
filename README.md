@@ -18,6 +18,18 @@ ctrsploit checksec auto
 ctrsploit exploit cve-2022-0847
 ```
 
+Or run it from a container image with ctrsploit built in:
+
+```bash
+# Build (or use a prebuilt image once published)
+make release-image          # host platform
+make release-image-multi    # linux/amd64 + linux/arm64 (needs a docker-container builder)
+
+# Check what's exploitable, inspect the environment
+docker run --rm -it ctrsploit checksec auto
+docker run --rm -it ctrsploit env
+```
+
 ## Vul — Vulnerability Modules
 
 Modules are grouped by component or configuration type. Each module may
