@@ -150,7 +150,7 @@ support `checksec` (detection) and/or `exploit`.
 | [cve-2026-46300](./vul/cve-2026-46300) | local privilege escalation and container escape in Linux kernel xfrm ESP-in-TCP Fragnesia path | :o: | :heavy_check_mark: |
 | [cve-2026-64564](./vul/cve-2026-64564) | local privilege escalation in Linux kernel SCTP ASCONF DEL-IP use-after-free path | :heavy_check_mark: | :heavy_check_mark: |
 | [cve-2026-23111](./vul/cve-2026-23111) | local privilege escalation via nf_tables UAF (inverted check in nft_map_catchall_activate) | :heavy_check_mark: | :heavy_check_mark: |
-| [cve-2026-143204](./vul/cve-2026-143204) | local privilege escalation in Linux kernel TCP socket role-transition use-after-free path | :o: | :x: |
+| [cve-2026-143204](./vul/cve-2026-143204) | local privilege escalation in Linux kernel TCP socket role-transition use-after-free path | :o: | :heavy_check_mark: |
 
 ### kubernetes
 
