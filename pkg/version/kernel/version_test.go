@@ -47,6 +47,17 @@ func Test_parseVersion(t *testing.T) {
 			want:    semver.New(4, 18, 0, "147.5.1.6.h841.vendorv2r9.x86-64", ""),
 			wantErr: assert.NoError,
 		},
+		{
+			// Canonical's mainline build of 7.3.7, the kernel of
+			// vul/cve-2026-143204-fix: a numeric pre-release part with leading
+			// zeroes, which the parser keeps as it reads it.
+			name: "Canonical mainline build, as 7.3.7-070307-generic",
+			args: args{
+				s: "7.3.7-070307-generic",
+			},
+			want:    semver.New(7, 3, 7, "070307-generic", ""),
+			wantErr: assert.NoError,
+		},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
