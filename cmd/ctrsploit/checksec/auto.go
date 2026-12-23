@@ -25,6 +25,7 @@ import (
 	cve_2025_23266 "github.com/ctrsploit/ctrsploit/vul/cve-2025-23266"
 	cve_2025_47290 "github.com/ctrsploit/ctrsploit/vul/cve-2025-47290"
 	cve_2025_62725 "github.com/ctrsploit/ctrsploit/vul/cve-2025-62725"
+	cve_2026_143204 "github.com/ctrsploit/ctrsploit/vul/cve-2026-143204"
 	cve_2026_23111 "github.com/ctrsploit/ctrsploit/vul/cve-2026-23111"
 	cve_2026_31431 "github.com/ctrsploit/ctrsploit/vul/cve-2026-31431"
 	cve_2026_43284 "github.com/ctrsploit/ctrsploit/vul/cve-2026-43284"
@@ -71,6 +72,7 @@ var All = vul.Vulnerabilities{
 	&cve_2026_43500.Vul,
 	&cve_2026_46300.Vul,
 	&cve_2026_64564.Vul,
+	&cve_2026_143204.Vul,
 	&fork_bomb.Vul,
 	&shocker.Vul,
 	&sys_admin.Vul,

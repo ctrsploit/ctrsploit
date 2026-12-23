@@ -510,6 +510,20 @@
         "doc": "./vul/cve-2026-64564/README.md"
       },
       {
+        "name": "cve-2026-143204",
+        "aliases": [
+          "143204",
+          "uar",
+          "use-after-rebirth",
+          "CVE-2026-143204"
+        ],
+        "description": "local privilege escalation in Linux kernel TCP socket role-transition use-after-free path",
+        "maintainer": [
+          "ssst0n3"
+        ],
+        "doc": "./vul/cve-2026-143204/README.md"
+      },
+      {
         "name": "fork-bomb",
         "aliases": [],
         "description": "fork bomb causes denial of service when resource limits or cgroup configs are unsafe",
@@ -929,6 +943,20 @@
           "ssst0n3"
         ],
         "doc": "./vul/cve-2026-64564/README.md"
+      },
+      {
+        "name": "cve-2026-143204",
+        "aliases": [
+          "143204",
+          "uar",
+          "use-after-rebirth",
+          "CVE-2026-143204"
+        ],
+        "description": "local privilege escalation in Linux kernel TCP socket role-transition use-after-free path",
+        "maintainer": [
+          "ssst0n3"
+        ],
+        "doc": "./vul/cve-2026-143204/README.md"
       },
       {
         "name": "fork-bomb",
@@ -1400,6 +1428,20 @@
           "ssst0n3"
         ],
         "doc": "./vul/cve-2026-64564/README.md"
+      },
+      {
+        "name": "cve-2026-143204",
+        "aliases": [
+          "143204",
+          "uar",
+          "use-after-rebirth",
+          "CVE-2026-143204"
+        ],
+        "description": "local privilege escalation in Linux kernel TCP socket role-transition use-after-free path",
+        "maintainer": [
+          "ssst0n3"
+        ],
+        "doc": "./vul/cve-2026-143204/README.md"
       },
       {
         "name": "fork-bomb",

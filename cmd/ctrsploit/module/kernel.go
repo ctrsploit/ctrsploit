@@ -4,6 +4,7 @@ import (
 	cve_2021_3493 "github.com/ctrsploit/ctrsploit/vul/cve-2021-3493"
 	cve_2022_0492 "github.com/ctrsploit/ctrsploit/vul/cve-2022-0492"
 	cve_2022_0847 "github.com/ctrsploit/ctrsploit/vul/cve-2022-0847"
+	cve_2026_143204 "github.com/ctrsploit/ctrsploit/vul/cve-2026-143204"
 	cve_2026_31431 "github.com/ctrsploit/ctrsploit/vul/cve-2026-31431"
 	cve_2026_43284 "github.com/ctrsploit/ctrsploit/vul/cve-2026-43284"
 	cve_2026_43500 "github.com/ctrsploit/ctrsploit/vul/cve-2026-43500"
@@ -28,5 +29,6 @@ grouped as a logical module entrypoint.`,
 		cve_2026_43500.VulCmd,
 		cve_2026_46300.VulCmd,
 		cve_2026_64564.VulCmd,
+		cve_2026_143204.VulCmd,
 	},
 }
