@@ -55,6 +55,9 @@ version summaries.
      notes.
    - Verify the new file does not retain stale versioned links from the prior
      beta.
+   - Audit for user-facing conciseness: remove internal identifiers, tuning
+     constants, and redundant `Docs`/`Test` recaps that do not change how
+     users run or interpret `ctrsploit`.
 
 ## Structure
 
@@ -110,8 +113,16 @@ notes harder to scan.
   beta-period changes to that same new object unless users of the previous
   release could have observed the earlier behavior.
 - Mention compatibility or safety constraints when they change user decisions.
-- Keep implementation details only when they explain behavior users will see.
-- Include tests and e2e coverage, but keep them after feature/fix content.
+- Write for `ctrsploit` users, not code reviewers:
+  - Omit internal symbols (unexported/internal constants, functions, structs,
+    and test helpers such as `MinCPUs`, `CPUsEnough`, or `e2eCPUsOnline`)
+    unless they are exported library APIs in `pkg/*` or appear directly in
+    CLI output, flags, or user-configured sysctls.
+  - Omit low-level implementation parameters (internal buffer sizes, sampling
+    intervals, threading/locking mechanics) unless a user must act on them.
+  - Keep `Docs` and `Test` sections brief (typically 1–2 bullets summarizing
+    scope and e2e coverage) without repeating `Improve`/`Fix` points or
+    listing every internal unit test.
 - Use concrete paths for important docs or generated assets when helpful.
 - Prefer linking the object heading to its README, SKILL, or documented section
   when the repository already has one. For GitHub Release body compatibility,
