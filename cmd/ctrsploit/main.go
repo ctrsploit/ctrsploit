@@ -20,11 +20,6 @@ import (
 	"github.com/urfave/cli/v3"
 )
 
-const usage = `A penetration toolkit for container environment
-
-ctrsploit is a command line ... //TODO
-`
-
 func main() {
 	if reexec.Init() {
 		return
@@ -44,6 +39,8 @@ func main() {
 			spec_version.Command,
 		},
 	}
+	restoreHelp := installHelpLanguage(sploit)
+	defer restoreHelp()
 	app.InstallGlobalFlags(sploit)
 	err := sploit.Run(context.Background(), os.Args)
 	if err != nil {
