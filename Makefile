@@ -41,6 +41,7 @@ help:
 	@echo ""
 	@echo "Test targets:"
 	@echo "  make unittest       - Run unit tests locally"
+	@echo "  make benchmark-docs - Benchmark module catalog and README processing locally"
 	@echo "  make test           - Run unit tests in Docker container"
 	@echo "  make test.bin       - Test binary files (requires PKG variable)"
 	@echo "  make e2e            - Run end-to-end tests (requires DIR variable)"
