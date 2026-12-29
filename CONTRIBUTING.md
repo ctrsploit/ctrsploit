@@ -29,11 +29,10 @@ Click the button 'Compare & pull request'
 make binary && ls -lah bin/release
 ```
 
-### 2.2 Build in Local
+### 2.2 Local targets
 
-```bash
-make build-ctrsploit
-```
+Use `make help` to list the targets available in your checkout. The
+[build rules](./make/Makefile.build) define the current local targets.
 
 ### 2.3 Mirror
 
@@ -49,7 +48,7 @@ or
 make binary CN=1
 ```
 
-### 2.3 troubleshooting
+### 2.4 Troubleshooting
 
 `docker: 'buildx' is not a docker command.` when execute make binary
 
