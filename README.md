@@ -1,8 +1,22 @@
 # ctrsploit: A penetration toolkit for container environment
 
-ctrsploit [kənˈteɪnər splɔɪt], follows [sploit-spec](https://github.com/ctrsploit/sploit-spec)
+ctrsploit [kənˈteɪnər splɔɪt] is a command-line toolkit for testing the
+isolation of Linux containers. It helps security researchers and platform
+engineers understand which protections are active and how runtime settings
+or known vulnerabilities can affect the boundary between a container and
+its host.
 
-![](./docs/images/logo-white-256.png)
+![ctrsploit logo](./docs/images/logo-white-256.png)
+
+The `env` modules describe the current environment. The `checksec` modules
+look for conditions associated with known issues. A positive result flags
+a potential risk that still needs verification.
+The [module tables](./vul/README.md) list detection and exploit
+support separately. The project follows [sploit-spec](https://github.com/ctrsploit/sploit-spec).
+
+> [!WARNING]
+> Exploit modules can modify the host or disrupt services. Use them only
+> in an isolated test environment that you have permission to assess.
 
 ## Quick Start
 
