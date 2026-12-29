@@ -217,6 +217,13 @@ For full `env` subcommands and flags, run `ctrsploit env --help`.
 
 Small convenience tools used during penetration testing. No subcommands yet.
 
+## Bash completion
+
+From a checkout, run `source contrib/completion/ctrsploit.bash` in Bash.
+Press Tab to complete global flags or the `help`, `version` and
+`spec-version` commands. Completion works offline without starting ctrsploit.
+Module names and arguments are outside its scope.
+
 ## Contributing
 
 See [CONTRIBUTING.md](./CONTRIBUTING.md).
