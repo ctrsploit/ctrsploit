@@ -213,6 +213,15 @@ ctrsploit env cpusec     # show CPU/kernel security mitigations (SMEP/SMAP/KPTI/
 
 For full `env` subcommands and flags, run `ctrsploit env --help`.
 
+## ATT&CK coverage
+
+This overview relates selected behaviors described in the module tables and
+environment section to the [MITRE ATT&CK® Containers matrix](https://attack.mitre.org/matrices/enterprise/containers/).
+The mappings are illustrative. A technique here does not imply that every
+variant is supported or that a security control has been tested.
+
+![Six ATT&CK techniques across execution, privilege escalation, credential access, discovery and impact](./docs/images/attack-coverage.svg)
+
 ## tool — Convenience Tools
 
 Small convenience tools used during penetration testing. No subcommands yet.

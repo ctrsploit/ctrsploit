@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="556" viewBox="0 0 1120 556"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Selected MITRE ATT&amp;CK techniques for containers</title>
+  <desc id="desc">Execution includes T1610. Privilege Escalation includes T1611 and T1068.
+    Credential Access includes T1528. Discovery includes T1613. Impact includes T1499.
+    Each row pairs a technique with a defensive review topic.</desc>
+  <style>
+    text { font-family: Arial, sans-serif; font-size: 19px; fill: #172b42; }
+    .header text { fill: #ffffff; font-size: 16px; font-weight: bold; letter-spacing: 1.5px; }
+    .tactic { font-weight: bold; }
+    .id { font-family: monospace; font-size: 17px; font-weight: bold; fill: #344964; }
+    .review { fill: #425873; }
+    .line { stroke: #d4dfeb; }
+  </style>
+  <rect x="1" y="1" width="1118" height="554" rx="14" fill="#ffffff" stroke="#d4dfeb"/>
+  <g class="header">
+    <path d="M15 1H1105Q1119 1 1119 15V62H1V15Q1 1 15 1Z" fill="#162e49"/>
+    <text x="28" y="38">TACTIC</text>
+    <text x="285" y="38">TECHNIQUE</text>
+    <text x="792" y="38">DEFENSIVE REVIEW</text>
+  </g>
+
+  <g transform="translate(0 62)">
+    <rect x="14" y="10" width="233" height="62" rx="9" fill="#e2efff"/>
+    <text class="tactic" x="30" y="48">Execution</text>
+    <text class="id" x="285" y="47">T1610</text>
+    <text x="368" y="48">Deploy Container</text>
+    <text class="review" x="792" y="48">Deployment permissions</text>
+  </g>
+
+  <g transform="translate(0 144)">
+    <path class="line" d="M14 0H1106M270 82H1106"/>
+    <rect x="14" y="10" width="233" height="144" rx="9" fill="#eee8ff"/>
+    <text class="tactic" x="30" y="89">Privilege Escalation</text>
+    <text class="id" x="285" y="47">T1611</text>
+    <text x="368" y="48">Escape to Host</text>
+    <text class="review" x="792" y="48">Workload isolation</text>
+    <text class="id" x="285" y="129">T1068</text>
+    <text x="368" y="130">Exploitation for Privilege Escalation</text>
+    <text class="review" x="792" y="130">Kernel and runtime updates</text>
+  </g>
+
+  <g transform="translate(0 308)">
+    <path class="line" d="M14 0H1106"/>
+    <rect x="14" y="10" width="233" height="62" rx="9" fill="#ffeddb"/>
+    <text class="tactic" x="30" y="48">Credential Access</text>
+    <text class="id" x="285" y="47">T1528</text>
+    <text x="368" y="48">Steal Application Access Token</text>
+    <text class="review" x="792" y="48">Service account token protection</text>
+  </g>
+
+  <g transform="translate(0 390)">
+    <path class="line" d="M14 0H1106"/>
+    <rect x="14" y="10" width="233" height="62" rx="9" fill="#dff5f0"/>
+    <text class="tactic" x="30" y="48">Discovery</text>
+    <text class="id" x="285" y="47">T1613</text>
+    <text x="368" y="48">Container and Resource Discovery</text>
+    <text class="review" x="792" y="48">Cluster resource visibility</text>
+  </g>
+
+  <g transform="translate(0 472)">
+    <path class="line" d="M14 0H1106"/>
+    <rect x="14" y="10" width="233" height="62" rx="9" fill="#ffe6e9"/>
+    <text class="tactic" x="30" y="48">Impact</text>
+    <text class="id" x="285" y="47">T1499</text>
+    <text x="368" y="48">Endpoint Denial of Service</text>
+    <text class="review" x="792" y="48">Resource limits</text>
+  </g>
+</svg>
