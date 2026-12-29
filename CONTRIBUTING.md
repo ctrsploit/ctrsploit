@@ -61,6 +61,24 @@ If it still doesn't work, try:
 1. Reinstall Docker by following the [official docker documentation](https://docs.docker.com/engine/install/)
 2. Check if there is a file at `~/.docker/cli-plugins/docker-buildx`, (if there is, remove it)
 
+## Rendering terminal recordings
+
+With Python 3 and [svg-term-cli](https://github.com/marionebl/svg-term-cli)
+on your PATH, convert a reviewed [asciicast v2](https://docs.asciinema.org/manual/asciicast/v2/)
+recording from the repository root.
+
+```sh
+python3 script/cast_to_svg.py demo.cast video.svg
+```
+
+Record at a fixed terminal size. The converter passes only the initial
+dimensions and timed output to the local renderer. Output can still contain
+echoed input, hostnames or credentials. Check the recording before rendering
+and review the SVG before committing it.
+
+Conversion failures leave an existing SVG intact. Run
+`python3 -m unittest script.test_cast_to_svg` to test the converter.
+
 ## 3. Progress of Development
 
 See [vul/README.md](./vul/README.md) for the full vulnerability module status.
