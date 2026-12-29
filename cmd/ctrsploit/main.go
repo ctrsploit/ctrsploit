@@ -45,6 +45,7 @@ func main() {
 		},
 	}
 	app.InstallGlobalFlags(sploit)
+	useTerminalForeground(sploit)
 	err := sploit.Run(context.Background(), os.Args)
 	if err != nil {
 		log.Logger.Fatal(err)
