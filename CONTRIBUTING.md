@@ -64,3 +64,13 @@ If it still doesn't work, try:
 ## 3. Progress of Development
 
 See [vul/README.md](./vul/README.md) for the full vulnerability module status.
+
+## 4. Module documentation
+
+The [module index](./docs/modules.md) lists module READMEs and their
+maintainers. It also shows how many entries in each group link to a README.
+
+`make doc` refreshes the index after updating `modules.json`. To rebuild just
+the index from the checked-in catalog, run `make update-module-index` or
+`python3 script/update_module_index.py`. Commit the regenerated index with
+any catalog changes that affect it.
