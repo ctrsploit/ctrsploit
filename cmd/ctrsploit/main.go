@@ -30,8 +30,9 @@ func main() {
 		return
 	}
 	sploit := &cli.Command{
-		Name:  "ctrsploit",
-		Usage: usage,
+		Name:    "ctrsploit",
+		Usage:   usage,
+		Version: version.Version,
 		Commands: []*cli.Command{
 			auto.Command,
 			env.Command,
