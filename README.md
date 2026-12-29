@@ -32,8 +32,21 @@ docker run --rm -it ctrsploit env
 
 ## Vul — Vulnerability Modules
 
-Modules are grouped by component or configuration type. Each module may
-support `checksec` (detection) and/or `exploit`.
+The tables below group modules by component. For a security review, it
+also helps to distinguish five kinds of risk.
+
+| Risk | What to review | Related sections |
+| --- | --- | --- |
+| Container software defects | Patch levels of runtimes, build tools and orchestration components | [runc](#runc), [BuildKit](#buildkit), [Kubernetes](#kubernetes) |
+| Excessive privileges | Whether a workload needs all its granted permissions | [config](#config) |
+| Kernel vulnerabilities | Security updates for the host kernel shared by containers | [kernel](#kernel) |
+| Application vulnerabilities | Updates for user-space tools used in a workload or build | [Git](#git) |
+| Unsafe configuration | Isolation settings, resource limits and access to shared resources | [config](#config) |
+
+These categories overlap. For example, a configuration choice can grant
+excessive privileges. Read the `check` and `exploit` columns independently
+to see whether each module supports detection (`checksec`), exploitation,
+or both.
 
 | Legend | |
 |--------|---|
