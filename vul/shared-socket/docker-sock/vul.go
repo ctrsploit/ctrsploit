@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"os"
 
+	"github.com/ctrsploit/ctrsploit/prerequisite/docker"
 	"github.com/ctrsploit/ctrsploit/prerequisite/mount/mountinfo/mountpoint"
 	"github.com/ctrsploit/ctrsploit/prerequisite/mount/mountinfo/root"
 	"github.com/ctrsploit/sploit-spec/pkg/app"
@@ -58,6 +59,14 @@ var (
 )
 
 var (
+	dockerSockInfo = &docker.InfoAccessible{
+		BasePrerequisite: prerequisite.BasePrerequisite{
+			Name:   "docker.sock permission",
+			Info:   "can call Docker Info API via docker.sock",
+			ExeEnv: exeenv.InContainer,
+		},
+	}
+
 	Vul = vulnerability{
 		BaseVulnerability: vul.BaseVulnerability{
 			Name:        "docker.sock",
@@ -72,28 +81,30 @@ var (
 				&mountpoint.DockerSock,
 				&root.DockerSock,
 			),
-			ExploitablePrerequisites: nil,
+			ExploitablePrerequisites: dockerSockInfo,
 		},
 	}
 )
 
+func init() {
+	dockerSockInfo.SockPathFunc = func() (string, error) {
+		if Vul.sockPath != "" {
+			return Vul.sockPath, nil
+		}
+		return Vul.detectSockPath()
+	}
+}
+
 type vulnerability struct {
 	vul.BaseVulnerability
+	sockPath string
 }
 
 type mountPointProvider interface {
 	RealMountPoint() string
 }
 
-func (v *vulnerability) getSockPath(cmd *cli.Command) (string, error) {
-	sock := cmd.String("sock")
-	if sock != "" {
-		if _, err := os.Stat(sock); err == nil {
-			return sock, nil
-		} else {
-			return "", fmt.Errorf("specified docker.sock path %s does not exist", sock)
-		}
-	}
+func (v *vulnerability) detectSockPath() (string, error) {
 	for pre := range v.CheckSecPrerequisites.Range() {
 		if satisfied, _ := pre.Check(); satisfied {
 			if provider, ok := pre.(mountPointProvider); ok {
@@ -106,7 +117,25 @@ func (v *vulnerability) getSockPath(cmd *cli.Command) (string, error) {
 	return "", fmt.Errorf("[UNLIKELY] no prerequisites satisfied")
 }
 
+func (v *vulnerability) getSockPath(cmd *cli.Command) (string, error) {
+	sock := cmd.String("sock")
+	if sock != "" {
+		if _, err := os.Stat(sock); err == nil {
+			return sock, nil
+		} else {
+			return "", fmt.Errorf("specified docker.sock path %s does not exist", sock)
+		}
+	}
+	return v.detectSockPath()
+}
+
 func (v *vulnerability) Exploit(cmd *cli.Command) (err error) {
+	if cmd != nil {
+		if sock := cmd.String("sock"); sock != "" {
+			v.sockPath = sock
+			dockerSockInfo.Checked = false
+		}
+	}
 	if err := v.BaseVulnerability.Exploit(cmd); err != nil {
 		return err
 	}
